@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You My Bestie</title>
+    
+    <style>
+        /* ... CSS code (No changes needed here) ... */
+        body {
+            background-image: url('https://i.pinimg.com/736x/69/e2/20/69e2207622d269cfbec1694ff2b6b6ec.jpg'); 
+            background-size: cover; 
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        #greeting-card {
+            background-color: transparent;
+            padding: 20px;
+            max-width: 90%;
+            width: 500px;
+            position: relative; 
+            overflow: hidden;
+        }
+
+        .top-greeting {
+            color: #FFC0CB; 
+            font-family: 'Georgia', serif;
+            margin-bottom: 30px;
+            font-size: 2.5em; 
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            font-weight: bold;
+        }
+
+        .sorry-text {
+            color: #FFB6C1; 
+            font-size: 1.8em; 
+            margin: 0 0 15px 0;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; 
+            height: 0;
+        }
+
+        #myVideo, #videoOption2 {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+            display: none; 
+        }
+
+        #overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255, 255, 255, 0.1); 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10; 
+            transition: opacity 0.5s ease-out;
+            border-radius: 20px;
+            pointer-events: auto; 
+        }
+
+        #overlay.hidden {
+            opacity: 0;
+            pointer-events: none; 
+        }
+
+        .option-buttons-container {
+            display: none; 
+            flex-direction: column;
+            gap: 15px;
+            width: 80%;
+        }
+        
+        #playButton, #optionYes, #optionNo {
+            background-color: #FF69B4; 
+            color: white;
+            border: none;
+            padding: 18px 35px;
+            font-size: 1.2em;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7); 
+            transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
+            width: 100%;
+            margin: 0; 
+        }
+        
+        #optionNo {
+            background-color: #8A2BE2; 
+        }
+
+        #playButton:hover, #optionYes:hover, #optionNo:hover {
+            background-color: #FF1493; 
+            transform: scale(1.05); 
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.9);
+        }
+        #optionNo:hover {
+            background-color: #6A5ACD;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="greeting-card">
+        
+        <h1 class="top-greeting">For you my Bestie</h1>
+        
+        <div class="video-container">
+            
+            <video id="myVideo" src="https://media.memestube.com/meme/i-am-sorry-babu-video-meme-download.mp4" poster="placeholder_image.jpg"></video>
+
+            <video id="videoOption2" src="https://media.giphy.com/v1/media/hFw65B20y00d8JjB6l/giphy.mp4" poster="placeholder_image2.jpg"></video>
+
+            <div id="overlay">
+                <p class="sorry-text" id="initialText">Sorry for nothing</p>
+                <button id="playButton">▶ Play</button>
+                
+                <div class="option-buttons-container" id="endOptions">
+                    <button id="optionYes">Mann gayi kya? 🥰</button>
+                    <button id="optionNo">Wapas se bolu? 😩</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const playButton = document.getElementById('playButton');
+        const overlay = document.getElementById('overlay');
+        const initialText = document.getElementById('initialText');
+        const endOptions = document.getElementById('endOptions');
+        
+        const video1 = document.getElementById('myVideo');
+        const video2 = document.getElementById('videoOption2');
+
+        function startVideo(videoElement) {
+            overlay.classList.add('hidden');
+            video1.style.display = 'none';
+            video2.style.display = 'none';
+            videoElement.style.display = 'block';
+
+            videoElement.currentTime = 0;
+            videoElement.play().catch(error => {
+                console.log("Autoplay blocked. Muting and trying again...");
+                videoElement.muted = true; 
+                videoElement.play();
+            });
+        }
+
+        function showEndOptions() {
+            video1.currentTime = 0; video1.pause(); video1.style.display = 'none';
+            video2.currentTime = 0; video2.pause(); video2.style.display = 'none';
+
+            overlay.classList.remove('hidden');
+            playButton.style.display = 'none';
+            initialText.style.display = 'none';
+
+            endOptions.style.display = 'flex';
+        }
+
+        playButton.addEventListener('click', function() {
+            startVideo(video1);
+        });
+
+        video1.addEventListener('ended', showEndOptions);
+        video2.addEventListener('ended', showEndOptions); 
+
+        document.getElementById('optionYes').addEventListener('click', function() {
+            endOptions.style.display = 'none';
+            initialText.style.display = 'block';
+            initialText.textContent = "YES! Thank you! ❤️ Sneha ji";
+            
+        });
+
+        document.getElementById('optionNo').addEventListener('click', function() {
+            endOptions.style.display = 'none';
+            initialText.style.display = 'block';
+            initialText.textContent = "Please wait, trying harder...";
+            startVideo(video1);
+        });
+    </script>
+
+</body>
+</html>
